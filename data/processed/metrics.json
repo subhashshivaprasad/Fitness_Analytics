@@ -1,0 +1,7 @@
+{
+  "accuracy": 0.6729,
+  "baseline_accuracy": 0.6698,
+  "accuracy_uplift_vs_baseline": 0.0046,
+  "roc_auc": 0.4987,
+  "n_test": 2250
+}

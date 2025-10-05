@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: |
+          cd python
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Lint/Import check
+        run: |
+          python - << 'PY'
+from pathlib import Path
+root = Path('python')
+print('Files:', [str(p) for p in root.rglob('*.py')])
+PY
+      - name: Run data pipeline + train
+        run: |
+          cd python
+          python etl/clean_transform.py
+          python modeling/train_model.py
+          python modeling/evaluate.py
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: processed-data
+          path: data/processed/

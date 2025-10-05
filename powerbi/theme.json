@@ -1,0 +1,32 @@
+{
+  "name": "Fitness Analytics Clean",
+  "dataColors": [
+    "#5B8FF9",
+    "#61DDAA",
+    "#65789B",
+    "#F6BD16",
+    "#7262fd",
+    "#78D3F8",
+    "#9661BC",
+    "#F6903D"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#2B2B2B",
+  "tableAccent": "#5B8FF9",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontSize": 12,
+            "color": {
+              "solid": {
+                "color": "#2B2B2B"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+-- 03_load_sample_data.sql
+-- Option A: Use Python etl/ingest_to_sql.py for inserts
+-- Option B: BULK INSERT (ensure SQL Server has access to the CSV path)
+-- Example (adjust path/permissions accordingly):
+-- BULK INSERT dbo.FitnessDaily
+-- FROM 'C:\path\to\synthetic_fitness.csv'
+-- WITH (FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR='\n', TABLOCK);
